@@ -1194,6 +1194,26 @@ spec:
 
 
 
+apiVersion: v1
+kind: Pod
+metadata:
+   name: nginx
+spec:
+   affinity:
+     nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorsTerms:
+              - matchExpressions:
+                - key: environment
+                  operator: In
+                  values: 
+                   - prod
+   container:
+     - name: nginx
+       image: nginx
+
+
+
 
 
 
